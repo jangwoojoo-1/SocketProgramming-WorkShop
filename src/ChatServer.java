@@ -21,7 +21,7 @@ public class ChatServer {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             POOL.shutdown();
         }));
-
+//
         try (ServerSocket serverSocket = new ServerSocket(PORT)) {
             while (true) {
                 //블로킹, 연결 요청 시 수락
