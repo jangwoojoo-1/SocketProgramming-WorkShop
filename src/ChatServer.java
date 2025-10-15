@@ -13,8 +13,8 @@ import java.util.concurrent.Executors;
 public class ChatServer {
     private static final int PORT = 5000;
     private static final ExecutorService POOL = Executors.newCachedThreadPool();
-    private static Set<String> names = new TreeSet<String>();
-    private static Set<PrintWriter> outputs = Collections.synchronizedSet(new HashSet<>());;
+    private static Set<String> names = Collections.synchronizedSet(new HashSet<>());
+    private static Set<PrintWriter> outputs = Collections.synchronizedSet(new HashSet<>());
 
     public static void main(String[] args) {
         // Ctrl+C 시 종료
@@ -82,6 +82,8 @@ public class ChatServer {
                             }
                             case "/quit" -> {
                                 out.println("exit");
+                                names.remove(nick);
+                                outputs.remove(out);
                                 System.out.println(nick + " left");
                             }
                             default -> {

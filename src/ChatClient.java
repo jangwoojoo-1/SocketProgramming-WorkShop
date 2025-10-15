@@ -22,10 +22,6 @@ public class ChatClient {
              BufferedReader keyboard = new BufferedReader(
                      new InputStreamReader(System.in, StandardCharsets.UTF_8))
         ) {
-            //메세지 입력 후 송신
-//            String msg = keyboard.readLine();
-//            out.println(msg);
-
             String readMsg;
             String nick;
 
